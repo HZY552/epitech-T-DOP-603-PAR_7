@@ -1,8 +1,10 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: redis
+  name: redis-deployment
   namespace: default
+  labels:
+    app: redis
 spec:
   replicas: 1
   selector:
@@ -19,7 +21,13 @@ spec:
         image: redis:5.0
         ports:
         - containerPort: 6379
-        resources:
-          limits:
-            memory: "128Mi"
-            cpu: "500m"
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app
+                operator: In
+                values:
+                - epitech-s4ql
+            topologyKey: "kubernetes.io/hostname"

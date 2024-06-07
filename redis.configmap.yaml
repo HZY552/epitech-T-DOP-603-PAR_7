@@ -1,8 +1,9 @@
-# redis.configmap.yaml
-apiVersion: v1
-kind: ConfigMap
+apiVersion: v1 
+kind: ConfigMap 
 metadata:
-  name: redis-config
+  name: redis-configmap
   namespace: default
+  labels:
+    app: redis
 data:
-  REDIS_HOST: "redis"
+  REDIS_HOST: redis-service

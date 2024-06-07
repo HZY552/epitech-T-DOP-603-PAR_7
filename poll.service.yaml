@@ -1,12 +1,15 @@
-# poll.service.yaml
 apiVersion: v1
 kind: Service
 metadata:
-  name: poll
+  name: poll-service
   namespace: default
+  labels:
+    app: poll
 spec:
+  type: ClusterIP
   ports:
-  - port: 80
-    targetPort: 80
+    - name: http
+      port: 80
+      targetPort: 80
   selector:
     app: poll
